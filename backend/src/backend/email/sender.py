@@ -52,7 +52,7 @@ class EmailSender(Protocol):
 
 
 class SmtpEmailSender:
-    """Sends via an SMTP relay (Resend: smtp.resend.com:587, STARTTLS)."""
+    """Sends via an SMTP relay (Proton: smtp.protonmail.ch:587, STARTTLS)."""
 
     async def send_api_key(self, to_email: str, name: str, api_key: str) -> None:
         subject, text, html = _render(name, api_key)
