@@ -54,13 +54,13 @@ Slider flags (`--risk`, `--max-position`, `--rebalance`) take 0–100;
 
 ## Market data (assets-api by default)
 
-The backend expects the assets-api service (gitlab.com/quip.network/assets-api)
+The backend expects the assets-api service (github.com/QuipNetwork/assets-api)
 on `http://127.0.0.1:8080` (override with `ASSETS_API_BASE_URL`):
 
 ```bash
 docker run -p 8080:8080 -v assets-data:/data \
   -e ALPACA_KEY_ID=... -e ALPACA_SECRET=... \
-  registry.gitlab.com/quip.network/assets-api:latest
+  ghcr.io/quipnetwork/assets-api:latest
 # wait for the 90-day backfill, check http://127.0.0.1:8080/healthz
 ```
 

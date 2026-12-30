@@ -19,7 +19,7 @@ Locked choices that the rest of this doc assumes:
 | **Hosting** | **DigitalOcean droplet + Caddy** | Single instance is fine but **no longer forced** — the background mark-to-market loop was removed, so the server holds no in-process *application* state. (The mounted MCP server still keeps per-worker session state, which is why `WEB_CONCURRENCY` is pinned to `1` — see the Concurrency row.) Caddy does auto-HTTPS and SSE pass-through for `/mcp`. `create_all` on a shared DB is the only multi-instance concern (see §7). |
 | **Audience** | **Internal-only** | Per-agent bearer auth is sufficient; rate-limiting public registration is a nice-to-have, not a launch blocker. |
 | **Schema** | Keep startup `create_all` | Fastest to launch; no migration tooling yet (see §7). Re-evaluate before the first schema change. |
-| **Subdomain** | e.g. `qupick.quip.network` | Pointed at the droplet; image pushed to `registry.gitlab.com/quip.network/qupick` (amd64). |
+| **Subdomain** | e.g. `qupick.quip.network` | Pointed at the droplet; image pushed to `ghcr.io/quipnetwork/qupick` (amd64). |
 | **Solvers** | **SA-only for v1 (PoC/MVP)** | `GUROBI_IN_RACE=0` (no Gurobi license in prod) and `DWAVE_API_TOKEN` unset (no QPU cost). Simulated annealing is the entire race field and always runs. Reversible later via env alone — re-add Gurobi or the QPU without a code change or image rebuild. |
 | **Market data** | **Live assets-api** | `MARKET_DATA_SOURCE=assets-api` pointed at `https://asset-tracker.quip.network`, so the μ/Σ inputs reflect real market conditions. Adds a runtime dependency on that service being reachable; `synthetic` stays the offline fallback if it is down or unbuilt. |
 | **Concurrency** | **Pin `WEB_CONCURRENCY=1`** | The mounted MCP server (`FastApiMCP.mount_http`) keeps its Streamable-HTTP session table **in each worker's memory** (fastapi-mcp 0.4.0 hardcodes `stateless=False`). With >1 uvicorn worker and no shared session store or sticky routing, a session minted on worker A 404s when a follow-up (`tools/list`, tool calls) round-robins to worker B — intermittent MCP failures. The CPU-bound solve already offloads via `asyncio.to_thread`, so one worker handles concurrent requests fine. To scale workers you must first make MCP stateless or add a shared session backend. |
@@ -134,7 +134,7 @@ secret store, **never** in git or the image.
   the primary key *and* the only credential). Encrypt at rest; take regular,
   tested backups; lock down network access.
 - **Container registry + image build.** Build `backend/Dockerfile` (amd64), push to
-  `registry.gitlab.com/quip.network/qupick`; the dev `docker-compose build` is not
+  `ghcr.io/quipnetwork/qupick`; the dev `docker-compose build` is not
   a deploy path.
 - **Health check.** `GET /healthz` is public and DB-free — wire it to your
   orchestrator's liveness/readiness probe (compose already does).
