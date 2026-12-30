@@ -1,6 +1,6 @@
 """MarketDataSource backed by the assets-api service.
 
-assets-api (gitlab.com/quip.network/assets-api) polls upstream providers
+assets-api (github.com/QuipNetwork/assets-api) polls upstream providers
 (Alpaca / Massive / CoinGecko) into SQLite and serves hourly OHLCV bars and
 spot prices over REST; its response shapes are contractual with this protocol.
 
