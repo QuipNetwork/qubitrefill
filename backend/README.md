@@ -54,7 +54,7 @@ Slider flags (`--risk`, `--max-position`, `--rebalance`) take 0–100;
 
 ## Market data (assets-api by default)
 
-The backend expects the assets-api service (gitlab.com/quip.network/assets-api)
+The backend expects the assets-api service (github.com/QuipNetwork/assets-api)
 on `http://127.0.0.1:8080` (override with `ASSETS_API_BASE_URL`):
 
 ```bash
